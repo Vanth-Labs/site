@@ -1,0 +1,36 @@
+{
+  "recordings": {
+    "source": "Pre-existing product recordings in assets/media; visual content unchanged; origin metadata/sidecars added, captions identify recordings from prior app appearance."
+  },
+  "brand": {
+    "source": "/home/drocho/Github/vanthlabs/public/assets/brand/logo-oliva.svg, copied unchanged."
+  },
+  "template_sources": {
+    "urls": [
+      "https://github.com/doinel1a/vite-three-js",
+      "https://github.com/pixiv/three-vrm",
+      "https://github.com/14islands/codrops-scroll-rig-tutorial"
+    ],
+    "reuse": "Pattern references only; no template source copied."
+  },
+  "web_motion": {
+    "implementation": "Native CSS perspective/transforms and requestAnimationFrame scroll updates. No viewer, no character animation, no runtime library.",
+    "references": [
+      "https://motion.dev/docs/scroll",
+      "https://github.com/14islands/codrops-scroll-rig-tutorial"
+    ]
+  },
+  "gesture_waist_clip": {
+    "source": "/home/drocho/Videos/hannah-demo/take8.mp4",
+    "source_start_seconds": 278.5,
+    "duration_seconds": 8,
+    "crop_xywh": [
+      522,
+      336,
+      896,
+      672
+    ],
+    "processing": "Original recorded movement; spatial crop only, 30fps, original speed, audio removed. No generated animation. MP4 and WebM. Poster at clip second 1.4.",
+    "intent": "Show waist-up torso and both moving hands, not a face close-up."
+  }
+}

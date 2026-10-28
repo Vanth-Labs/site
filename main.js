@@ -1,122 +1,74 @@
-// Hannah landing: the script behind the HUD.
-// 0) OS switcher and copy button for the install command.
-// 1) Captures play only while on screen; with reduced motion they never autoplay (controls instead).
-// 2) Reveals: sections rise into place as they enter; the html.js class is what hides them first,
-//    so without script nothing is hidden.
-// 3) The progress hairline at the top.
-// 4) The job, step by step: the step nearest the middle of the screen picks the capture.
-
-(function () {
-  const html = document.documentElement;
-  html.classList.add('js');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasIO = 'IntersectionObserver' in window;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-  // 0) OS switcher: one command box, three commands; the visitor's platform is preselected.
-  const tabs = document.querySelectorAll('.os-tab');
-  const prompt = document.querySelector('.cmd-prompt');
-  const selectOs = (os) => {
-    for (const t of tabs) { const on = t.dataset.os === os; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }
-    for (const el of document.querySelectorAll('[data-os]:not(.os-tab)')) el.hidden = el.dataset.os !== os;
-    if (prompt) prompt.textContent = os === 'win' ? '>' : '$';
+(() => {
+  document.documentElement.classList.add('js');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const tabs = [...document.querySelectorAll('[data-os]')];
+  const panels = [...document.querySelectorAll('[data-platform]')];
+  const copyButtons = [...document.querySelectorAll('[data-copy]')];
+  const copyStatus = document.querySelector('#copy-status');
+  const selectOs = os => {
+    tabs.forEach(t => { const active=t.dataset.os===os; t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1; });
+    panels.forEach(p => {p.hidden=p.dataset.platform!==os;});
+    copyStatus.textContent='';
   };
-  const ua = navigator.userAgent || '';
-  const detected = /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : null;
-  if (tabs.length) {
-    for (const t of tabs) t.addEventListener('click', () => selectOs(t.dataset.os));
-    selectOs(detected || 'linux');
-  }
-  if (detected) {
-    const name = { linux: 'Linux', mac: 'macOS', win: 'Windows' }[detected];
-    for (const a of document.querySelectorAll('.cta-install')) a.textContent = `Install for ${name}`;
-  }
-  const btn = document.getElementById('copy');
-  if (btn) {
-    btn.addEventListener('click', async () => {
-      const code = document.querySelector('.cmd code:not([hidden])');
-      if (!code) return;
-      try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
-        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
-      } catch {
-        btn.textContent = 'Select & copy';
-      }
+  document.querySelector('.os-tabs').hidden=false;
+  panels.forEach(p => {p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',`tab-${p.dataset.platform}`);p.tabIndex=0;});
+  tabs.forEach((tab,i) => {
+    tab.addEventListener('click',()=>selectOs(tab.dataset.os));
+    tab.addEventListener('keydown',event=>{
+      let next;
+      if(event.key==='ArrowRight')next=(i+1)%tabs.length;
+      if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+      if(event.key==='Home')next=0;
+      if(event.key==='End')next=tabs.length-1;
+      if(next!==undefined){event.preventDefault();tabs[next].focus();selectOs(tabs[next].dataset.os);}
     });
-  }
-
-  // 1) Captures: play on screen, pause off screen. Saves battery and keeps a dozen clips from
-  //    decoding at once. preload="none" means a clip only downloads when it first plays.
-  const clips = document.querySelectorAll('video[data-auto]');
-  if (reduced) {
-    for (const v of clips) {
-      v.removeAttribute('autoplay'); v.pause();
-      v.controls = true;
-    }
-  } else if (hasIO && clips.length) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const v = e.target;
-        if (e.isIntersecting) v.play().catch(() => {});
-        else if (!v.paused) v.pause();
-      }
-    }, { threshold: 0.2 });
-    for (const v of clips) io.observe(v);
-  } else {
-    for (const v of clips) v.play().catch(() => {});
-  }
-
-  // 2) Reveals. Elements that enter in the same tick rise one after the other.
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length && hasIO && !reduced) {
-    const io = new IntersectionObserver((entries) => {
-      let i = 0;
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-        i++;
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    for (const el of reveals) io.observe(el);
-  } else {
-    for (const el of reveals) el.classList.add('in');
-  }
-
-  // 3) Progress hairline, one frame at a time.
-  const bar = document.querySelector('.progress i');
-  let ticking = false;
-  const onScroll = () => {
-    if (!bar || ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1) : 0})`;
+  });
+  const ua=navigator.userAgent;
+  selectOs(/Windows/.test(ua)?'win':/Macintosh/.test(ua)?'mac':'linux');
+  copyButtons.forEach(copy => {
+    copy.hidden=false;
+    copy.addEventListener('click',async()=>{
+      const code=document.querySelector(`#panel-${copy.dataset.copy} code`);
+      try{await navigator.clipboard.writeText(code.textContent.trim());copyStatus.textContent='Comando copiado. Pégalo en la terminal de tu computadora.';}
+      catch{const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copyStatus.textContent='Texto seleccionado. Cópialo con Ctrl+C o ⌘C.';}
     });
+  });
+  const choices=[...document.querySelectorAll('[data-demo]')];
+  document.querySelector('.demo-options').hidden=false;
+  const selectDemo = name => {
+    choices.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.demo===name));b.setAttribute('aria-controls',`demo-${b.dataset.demo}`);});
+    document.querySelectorAll('[data-demo-panel]').forEach(panel=>{panel.hidden=panel.dataset.demoPanel!==name;if(panel.hidden)panel.querySelectorAll('video').forEach(v=>v.pause());});
   };
-
-  // 4) The job, step by step.
-  const steps = document.querySelectorAll('.story .step');
-  const shots = document.querySelectorAll('.story-sticky > video');
-  const tags = document.querySelectorAll('.story-tag span');
-  const setStep = (n) => {
-    steps.forEach((s, i) => s.classList.toggle('is-active', i === n));
-    shots.forEach((v, i) => { const on = i === n; v.classList.toggle('is-active', on); if (on && !reduced) v.play().catch(() => {}); });
-    tags.forEach((t, i) => t.classList.toggle('is-on', i === n));
+  choices.forEach(b=>b.addEventListener('click',()=>selectDemo(b.dataset.demo)));
+  selectDemo('github');
+  const videos=[...document.querySelectorAll('video')];
+  // Playback is always deliberate. One clip at a time; pause when it leaves view.
+  videos.forEach(v=>{
+    v.controls=false;
+    const play=document.createElement('button');play.type='button';play.className='play-recording';
+    play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8Z"/></svg>Ver grabación';
+    play.setAttribute('aria-label',`Reproducir: ${v.getAttribute('aria-label')}`);
+    v.after(play);
+    play.addEventListener('click',async()=>{
+      play.disabled=true;v.controls=true;
+      try{await v.play();play.hidden=true;v.focus();}
+      catch{play.hidden=false;play.disabled=false;play.textContent='Reintentar reproducción';}
+    });
+    v.addEventListener('error',()=>{play.disabled=false;play.hidden=false;play.textContent='Reintentar reproducción';});
+    v.addEventListener('play',()=>{play.hidden=true;videos.forEach(other=>{if(other!==v)other.pause();});});
+  });
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)e.target.pause();}),{threshold:.1});videos.forEach(v=>io.observe(v));}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)videos.forEach(v=>v.pause());});
+  // The page's media layers unfold together; no avatar runtime or synthetic gesture.
+  const composition=document.querySelector('.hero-composition');
+  let frame=0;
+  const updateDepth=()=>{
+    frame=0;
+    const progress=Math.min(1,Math.max(0,window.scrollY/480));
+    composition.style.setProperty('--unfold',String(reduced.matches?1:progress));
   };
-  if (steps.length && hasIO) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setStep(+e.target.dataset.step);
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    for (const s of steps) io.observe(s);
-    setStep(0);
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(updateDepth);};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  reduced.addEventListener('change',updateDepth);
+  updateDepth();
 })();

@@ -6,6 +6,16 @@ Static HTML/CSS/JavaScript. No build step or package installation is required.
 
 From this directory run `python3 -m http.server 8080`, then open http://localhost:8080/. Production: https://hannah.vanthlabs.org/. GitHub Pages publishes the root of the main branch.
 
+## vanthlabs/ — company site, option 3 (Grainy Gradients)
+
+Branch `rebrand/grainy-gradients` only. A proposal for vanthlabs.org: the company page for every product, not just Hannah. Open http://localhost:8080/vanthlabs/ with the preview server above. Nothing outside `vanthlabs/` and this section changed.
+
+- **Harmony between products.** Hannah (plum, lilac, ivory, Inter), Complia (ink, teal, brass, warm paper, Inter) and CoFinder (monochrome, Geist, the bird) keep their own palette, type and logo inside their showcases. Vanth Labs adds the light: one weather engine fixed behind the page eases into each product's palette while its section is in view (`data-weather` on each section, palettes in `main.js`). The light leans away from the text column and dims on narrow screens so body text keeps its contrast.
+- **Motion.** The sky drifts (WebGL, 40% resolution, 30 fps cap, paused when the tab is hidden); hero type rises on load and the condensed line "breathes" on Bricolage's width axis; product tiles fan out on hover; scroll-driven entrances where `animation-timeline: view()` exists (visible at rest elsewhere); Hannah's recording plays only while on screen; Complia's card walks pending evidence → human signature → reviewed and approved; CoFinder's deck swipes. `prefers-reduced-motion` freezes all of it and keeps every state readable.
+- **Without WebGL or JavaScript.** A CSS sky with the same stops (registered custom properties, so it still cross-fades); every section is complete without the script.
+- **Files.** `index.html`, `styles.css`, `main.js`, `favicon.svg`; fonts self-hosted in `vanthlabs/fonts/` (Bricolage Grotesque, Instrument Sans, DM Mono, Geist; licences in `fonts/OFL.txt`); Complia's symbol inlined unchanged from `complia/interfaz/public/marca/simbolo-reverso.svg`; CoFinder's bird inlined unchanged from `cofinder-web/src/components/brand/cofinder-mark.tsx`. Hannah's recording and Inter come from `../assets/`, so copy those along if the folder moves to its own repository.
+- **Copy.** Product claims are taken from each product's own site (Hannah's landing, Complia's portada, CoFinder's home). Complia and CoFinder showcase content is marked as fictitious or example.
+
 ## Current scope
 
 `index.html`, `landing.css`, `main.js`: approved ivory/plum landing, prioritizing Hannah's body language and desktop assistance. Current Vanth Encuentro endorsement. Final Hannah symbol remains open; compare both families at `../design/rebrand/comparacion-logos.html`.

@@ -69,14 +69,16 @@ const POSES = {
   })
 };
 
-/* Each phrase: words with their start time (s), a duration, pose keyframes [time, pose], emphasis beats. */
+/* Each phrase: words with their start time (s), a duration, pose keyframes [time, pose], emphasis beats.
+   The page's language picks the words; the gestures are the same in both. */
+const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
 const PHRASES = [
-  { words: [['Hola,', 0], ['¿cómo', 0.95], ['estás?', 1.3]], dur: 2.6,
+  { words: EN ? [['Hi,', 0], ['how', 0.75], ['are', 0.95], ['you?', 1.15]] : [['Hola,', 0], ['¿cómo', 0.95], ['estás?', 1.3]], dur: 2.6,
     keys: [[0, 'rest'], [0.25, 'wave'], [1.9, 'wave'], [2.45, 'rest']], beats: [] },
-  { words: [['Aquí', 0], ['está', 0.32], ['GitHub,', 0.62], ['a', 1.35], ['tu', 1.5], ['derecha.', 1.68]], dur: 3.0,
-    keys: [[0, 'rest'], [0.55, 'point'], [2.4, 'point'], [2.9, 'rest']], beats: [0.62] },
-  { words: [['Ordené', 0], ['tus', 0.5], ['archivos', 0.68], ['por', 1.3], ['tipo.', 1.48]], dur: 2.8,
-    keys: [[0, 'rest'], [0.2, 'present'], [2.2, 'present'], [2.7, 'rest']], beats: [0.68, 1.48] }
+  { words: EN ? [['Here’s', 0], ['GitHub,', 0.45], ['on', 1.3], ['your', 1.45], ['right.', 1.62]] : [['Aquí', 0], ['está', 0.32], ['GitHub,', 0.62], ['a', 1.35], ['tu', 1.5], ['derecha.', 1.68]], dur: 3.0,
+    keys: [[0, 'rest'], [0.55, 'point'], [2.4, 'point'], [2.9, 'rest']], beats: EN ? [0.5] : [0.62] },
+  { words: EN ? [['I', 0], ['sorted', 0.15], ['your', 0.6], ['files', 0.78], ['by', 1.3], ['type.', 1.45]] : [['Ordené', 0], ['tus', 0.5], ['archivos', 0.68], ['por', 1.3], ['tipo.', 1.48]], dur: 2.8,
+    keys: [[0, 'rest'], [0.2, 'present'], [2.2, 'present'], [2.7, 'rest']], beats: EN ? [0.78, 1.45] : [0.68, 1.48] }
 ];
 const GAP = 0.9;
 /* how much an untrained model shakes each joint (radians) */

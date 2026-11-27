@@ -7,6 +7,11 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  /* the page's language picks the few strings this script writes (the Spanish page is the default) */
+  var EN = (root.lang || '').slice(0, 2) === 'en';
+  var TX = EN
+    ? { lab: 'Lab', contact: 'Contact', pending: 'Evidence pending', approved: 'Reviewed and approved', docPending: 'pending review', docReview: 'under review by the responsible person', docSigned: 'reviewed and signed', task: function (n, p, a, b) { return 'Task ' + n + ' · move ' + p + ' from ' + a + ' to ' + b; }, copied: 'Copied', copyFail: 'Select and copy' }
+    : { lab: 'Laboratorio', contact: 'Contacto', pending: 'Evidencia pendiente', approved: 'Revisado y aprobado', docPending: 'pendiente de revisión', docReview: 'en revisión por la persona responsable', docSigned: 'revisado y firmado', task: function (n, p, a, b) { return 'Tarea ' + n + ' · mover ' + p + ' de ' + a + ' a ' + b; }, copied: 'Copiado', copyFail: 'Selecciona y copia' };
   var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function reduced() { return mq.matches; }
 
@@ -19,8 +24,8 @@
     hannah:   { name: 'Hannah',      s: ['#140D13', '#3B2433', '#765569', '#EAE3ED'], side: 0, dim: 0.16 },
     kbit:     { name: 'Kbit Slot',   s: ['#12100D', '#2A241E', '#B8471A', '#F2EEE4'], side: 1, dim: 0.2 },
     cofinder: { name: 'CoFinder',    s: ['#0C0C0C', '#202020', '#575757', '#D9D9D9'], side: 0, dim: 0.3 },
-    lab:      { name: 'Laboratorio', s: ['#140A1E', '#4A1A6E', '#B266FF', '#FFC2D1'], side: 1, dim: 0.14 },
-    bloom:    { name: 'Contacto',    s: ['#1A0B0E', '#B23A48', '#FF6A4D', '#FFB466'], side: 1, dim: 0.2 }
+    lab:      { name: TX.lab, s: ['#140A1E', '#4A1A6E', '#B266FF', '#FFC2D1'], side: 1, dim: 0.14 },
+    bloom:    { name: TX.contact,    s: ['#1A0B0E', '#B23A48', '#FF6A4D', '#FFB466'], side: 1, dim: 0.2 }
   };
   function rgb(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
 
@@ -171,9 +176,9 @@
   if (card) {
     var stateT = card.querySelector('.c-state-t'), doc = card.querySelector('.c-doc');
     var steps = [
-      { d: 2600, state: 'Evidencia pendiente', doc: 'pendiente de revisión' },
-      { d: 1800, state: 'Evidencia pendiente', doc: 'en revisión por la persona responsable' },
-      { d: 3200, state: 'Revisado y aprobado', doc: 'revisado y firmado' }
+      { d: 2600, state: TX.pending, doc: TX.docPending },
+      { d: 1800, state: TX.pending, doc: TX.docReview },
+      { d: 3200, state: TX.approved, doc: TX.docSigned }
     ];
     var step = 0, cTimer = null;
     var show = function (i) { step = i; card.setAttribute('data-step', String(i)); stateT.textContent = steps[i].state; doc.textContent = steps[i].doc; };
@@ -191,7 +196,7 @@
       var full = cells.filter(function (c) { return !c.classList.contains('empty'); });
       var dst = empties[Math.floor(Math.random() * empties.length)], src = full[Math.floor(Math.random() * full.length)];
       var p = src.getAttribute('data-p');
-      task.textContent = 'Tarea ' + n + ' · mover ' + p + ' de ' + src.getAttribute('data-slot') + ' a ' + dst.getAttribute('data-slot');
+      task.textContent = TX.task(n, p, src.getAttribute('data-slot'), dst.getAttribute('data-slot'));
       src.classList.add('src'); dst.classList.add('dst');
       kTimer = setTimeout(function () {
         var f = famOf(src);
@@ -205,7 +210,7 @@
   }
 
   /* ---------- the lab: load lab.js (and three.js) only when the section gets close ---------- */
-  var lab = document.getElementById('laboratorio'), stage = document.getElementById('labStage');
+  var lab = document.querySelector('section.lab'), stage = document.getElementById('labStage');
   if (lab && stage) {
     var fail = function () { var f = document.getElementById('labFallback'); if (f) f.hidden = false; };
     var load = function () {
@@ -232,7 +237,7 @@
   [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
     b.addEventListener('click', function () {
       var text = b.getAttribute('data-copy'), label = b.textContent;
-      function done(ok) { b.textContent = ok ? 'Copiado' : 'Selecciona y copia'; setTimeout(function () { b.textContent = label; }, 1600); }
+      function done(ok) { b.textContent = ok ? TX.copied : TX.copyFail; setTimeout(function () { b.textContent = label; }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
       else done(false);
     });

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#120D10">
-  <title>Vanth Labs — Software cálido, hecho en Lima</title>
-  <meta name="description" content="Vanth Labs es un laboratorio pequeño en Lima, Perú. Hacemos Hannah, una asistente de IA con voz, cuerpo y manos; Complia, gestión PLAFT con evidencia; y CoFinder, para encontrar cofundadores en la comunidad PUCP.">
+  <title>Vanth Labs</title>
+  <meta name="description" content="Vanth Labs desarrolla Complia, Hannah, Kbit Slot y CoFinder.">
   <link rel="canonical" href="https://vanthlabs.org/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vanth Labs — Software cálido, hecho en Lima">
-  <meta property="og:description" content="Hannah, Complia y CoFinder: tres productos, cada uno con su propia luz.">
+  <meta property="og:title" content="Vanth Labs">
+  <meta property="og:description" content="Vanth Labs desarrolla Complia, Hannah, Kbit Slot y CoFinder.">
   <meta property="og:url" content="https://vanthlabs.org/">
   <meta property="og:locale" content="es_PE">
   <meta name="twitter:card" content="summary">
@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-sans-latin.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vanth Labs","url":"https://vanthlabs.org/","email":"hello@vanthlabs.org","foundingDate":"2026","foundingLocation":{"@type":"Place","name":"Lima, Perú"},"founder":[{"@type":"Person","name":"Pedro"},{"@type":"Person","name":"Marlow"}],"sameAs":["https://github.com/Vanth-Labs","https://huggingface.co/Vanth-Labs"],"brand":[{"@type":"Brand","name":"Hannah","url":"https://hannah.vanthlabs.org/"},{"@type":"Brand","name":"Complia","url":"https://complia.vanthlabs.org/"},{"@type":"Brand","name":"CoFinder","url":"https://cofinder.vanthlabs.org/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vanth Labs","url":"https://vanthlabs.org/","email":"hello@vanthlabs.org","foundingDate":"2026","foundingLocation":{"@type":"Place","name":"Lima, Perú"},"founder":[{"@type":"Person","name":"Pedro"},{"@type":"Person","name":"Marlow"}],"sameAs":["https://github.com/Vanth-Labs","https://huggingface.co/Vanth-Labs"],"brand":[{"@type":"Brand","name":"Complia","url":"https://complia.vanthlabs.org/"},{"@type":"Brand","name":"Hannah","url":"https://hannah.vanthlabs.org/"},{"@type":"Brand","name":"Kbit Slot"},{"@type":"Brand","name":"CoFinder","url":"https://cofinder.vanthlabs.org/"}]}</script>
 </head>
 <body>
 <!-- Marks used more than once. Each product keeps its own drawing; only Vanth Labs' is new. -->
@@ -45,57 +45,66 @@
 <header class="bar" id="top">
   <div class="wrap bar-in">
     <a class="lock" href="#top" aria-label="Vanth Labs, inicio"><svg class="mk" viewBox="0 0 120 104" aria-hidden="true"><use href="#m-vanth"/></svg><span class="wm"><b>vanth</b><span>labs</span></span></a>
-    <!-- which light is on: a small key that follows the scroll -->
+    <!-- which palette is on: a small key that follows the scroll -->
     <span class="hud" aria-hidden="true"><span class="hud-sw"><i></i><i></i><i></i><i></i></span><span class="hud-t">Clima · <b id="hudName">Vanth Labs</b></span></span>
     <nav aria-label="Principal">
       <a href="#proyectos">Proyectos</a>
       <a href="#laboratorio">Laboratorio</a>
-      <a href="#nosotros">Nosotros</a>
     </nav>
-    <a class="btn btn-bone btn-sm" href="#contacto">Escríbenos</a>
+    <a class="btn btn-bone btn-sm" href="#contacto">Contacto</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- HERO · weather: vanth (ember) -->
+  <!-- HERO · weather: vanth -->
   <section class="hero" data-weather="vanth" aria-labelledby="hero-t">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i></i>Laboratorio de software · Lima, Perú</p>
-        <h1 id="hero-t"><span class="ln">Software cálido,</span> <em class="ln thin breathe">hecho en Lima.</em></h1>
-        <p class="lede">Vanth Labs es un laboratorio pequeño. Hacemos productos que resuelven cosas difíciles con trato humano: una asistente de IA con voz, cuerpo y manos; un sistema de cumplimiento para empresas peruanas; y un lugar para que la comunidad PUCP encuentre a sus cofundadores.</p>
-        <div class="cta"><a class="btn btn-coral" href="#proyectos">Ver los proyectos</a><a class="btn btn-ghost" href="#nosotros">Quiénes somos</a></div>
+        <p class="eyebrow"><i></i>Laboratorio de software</p>
+        <h1 id="hero-t"><span class="ln">Vanth Labs</span> <em class="ln thin breathe">desarrolla software.</em></h1>
+        <p class="lede">Desarrollamos Complia, Hannah, Kbit Slot y CoFinder, entre otros proyectos. Cada uno tiene su propio sitio y su propia identidad.</p>
+        <div class="cta"><a class="btn btn-coral" href="#proyectos">Ver proyectos</a><a class="btn btn-ghost" href="#contacto">Contacto</a></div>
       </div>
 
-      <div class="fan" aria-label="Proyectos del laboratorio">
-        <a class="tile t-cofinder" href="#cofinder" style="--i:2">
-          <span class="tile-k">Comunidad PUCP</span>
-          <svg class="tile-mk bird" viewBox="0 0 869 823" aria-hidden="true"><use href="#m-cofinder"/></svg>
-          <span class="tile-n">CoFinder</span><span class="tile-l">Encuentra a tu cofundador.</span>
+      <!-- The deck: Complia is the face; Hannah, Kbit Slot, CoFinder and more sit behind it. -->
+      <div class="deck" aria-label="Proyectos: Complia, Hannah, Kbit Slot, CoFinder y otros">
+        <span class="card back" style="--i:6" aria-hidden="true"><svg viewBox="0 0 120 104"><use href="#m-vanth"/></svg></span>
+        <span class="card back" style="--i:5" aria-hidden="true"><svg viewBox="0 0 120 104"><use href="#m-vanth"/></svg></span>
+        <span class="card back" style="--i:4" aria-hidden="true"><svg viewBox="0 0 120 104"><use href="#m-vanth"/></svg></span>
+        <a class="card t-cofinder" href="#cofinder" style="--i:3">
+          <span class="card-k">Cofundadores</span>
+          <svg class="card-mk bird" viewBox="0 0 869 823" aria-hidden="true"><use href="#m-cofinder"/></svg>
+          <span class="card-n">CoFinder</span><span class="card-l">Ideas y equipos</span>
         </a>
-        <a class="tile t-complia" href="#complia" style="--i:1">
-          <span class="tile-k">PLAFT · Perú</span>
-          <svg class="tile-mk" viewBox="0 0 84 100" aria-hidden="true"><use href="#m-complia"/></svg>
-          <span class="tile-n">Complia</span><span class="tile-l">Cada decisión tiene un fundamento.</span>
+        <a class="card t-kbit" href="#kbit" style="--i:2">
+          <span class="card-k">Almacenes</span>
+          <span class="card-mk k-ic" aria-hidden="true">k<span>·</span></span>
+          <span class="card-n">Kbit Slot</span><span class="card-l">Ubicación de productos</span>
         </a>
-        <a class="tile t-hannah" href="#hannah" style="--i:0">
-          <span class="tile-k">Código abierto · MIT</span>
-          <span class="tile-wm">hannah<span>.</span></span>
-          <span class="tile-n">Hannah</span><span class="tile-l">Habla contigo. Se expresa. Te ayuda.</span>
+        <a class="card t-hannah" href="#hannah" style="--i:1">
+          <span class="card-k">Código abierto · MIT</span>
+          <span class="card-wm" aria-hidden="true">hannah<span>.</span></span>
+          <span class="card-n">Hannah</span><span class="card-l">Asistente de escritorio</span>
         </a>
+        <a class="card t-complia" href="#complia" style="--i:0">
+          <span class="card-k">PLAFT · Perú</span>
+          <svg class="card-c" viewBox="0 0 84 100" aria-hidden="true"><use href="#m-complia"/></svg>
+          <span class="card-n">Complia</span><span class="card-l">Gestión PLAFT, riesgos y evidencia</span>
+        </a>
+        <span class="deck-more">+ otros proyectos en desarrollo</span>
       </div>
     </div>
-    <div class="wrap hero-foot"><span>Fundado en 2026</span><span>Tres productos</span><span>Dos personas</span><a href="#proyectos" class="down" aria-label="Bajar a los proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div>
+    <div class="wrap hero-foot"><span>Fundada en 2026</span><span>Código en GitHub</span><a href="#proyectos" class="down" aria-label="Bajar a los proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div>
   </section>
 
   <!-- PRINCIPLES · weather: vanth -->
   <section class="principles" data-weather="vanth" aria-labelledby="pr-t">
     <div class="wrap">
-      <h2 id="pr-t" class="h2">Lo que hacemos <em class="thin">se parece a cómo trabajamos.</em></h2>
+      <h2 id="pr-t" class="h2">Cómo trabajamos</h2>
       <ul class="pr-list">
-        <li><b>Para alguien concreto.</b><p>Cada producto empieza con una persona: quien revisa expedientes en una notaría, quien busca equipo en la PUCP, quien trabaja frente a su computadora.</p></li>
-        <li><b>La persona decide.</b><p>Hannah pide permiso antes de actuar en tu equipo. Complia organiza la evidencia, pero la firma es humana. Ninguna máquina aprueba por ti.</p></li>
-        <li><b>Abierto cuando se puede.</b><p>Hannah y su modelo de movimiento son de código abierto bajo licencia MIT. Publicamos lo que aprendemos.</p></li>
+        <li><b>Partimos de un caso concreto.</b><p>Cada producto empieza con una tarea de una persona o de una organización.</p></li>
+        <li><b>Las decisiones importantes las toma una persona.</b><p>Hannah pide permiso antes de actuar en el equipo. En Complia, una aprobación requiere la firma de una persona.</p></li>
+        <li><b>Publicamos código cuando es posible.</b><p>Hannah y su modelo de movimiento tienen licencia MIT.</p></li>
       </ul>
     </div>
   </section>
@@ -103,43 +112,14 @@
   <!-- PROJECTS -->
   <section id="proyectos" class="projects-intro" data-weather="vanth" aria-labelledby="pj-t">
     <div class="wrap pj-head">
-      <p class="eyebrow"><i></i>Proyectos</p>
-      <h2 id="pj-t" class="h2">Tres proyectos, <em class="thin">cada uno con su propia luz.</em></h2>
-      <p class="pj-note">Cada producto conserva su paleta, su tipografía y su logo. Vanth Labs les da la misma luz y el mismo grano: al bajar, el fondo toma los colores del proyecto que estás viendo.</p>
+      <h2 id="pj-t" class="h2">Proyectos</h2>
+      <p class="pj-note">Cada producto mantiene su paleta, su tipografía y su logo. El fondo de la página cambia a los colores del proyecto que estás viendo.</p>
       <div class="legend" aria-hidden="true">
-        <span><i style="--c:#765569"></i><i style="--c:#EAE3ED"></i>Hannah</span>
         <span><i style="--c:#286C67"></i><i style="--c:#B88A44"></i>Complia</span>
+        <span><i style="--c:#765569"></i><i style="--c:#EAE3ED"></i>Hannah</span>
+        <span><i style="--c:#DC4F1A"></i><i style="--c:#F2EEE4"></i>Kbit Slot</span>
         <span><i style="--c:#262626"></i><i style="--c:#F5F5F5"></i>CoFinder</span>
       </div>
-    </div>
-  </section>
-
-  <!-- HANNAH · her own palette: plum, lilac, ivory -->
-  <section class="project p-hannah" id="hannah" data-weather="hannah" aria-labelledby="hannah-t">
-    <div class="wrap p-grid">
-      <div class="p-copy">
-        <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>Hannah · código abierto · MIT</p>
-        <h3 id="hannah-t" class="p-logo hannah-wm" aria-label="Hannah">hannah<span>.</span></h3>
-        <p class="p-claim">Habla contigo. <span>Se expresa.</span> Te ayuda.</p>
-        <p class="p-desc">Una asistente en tu escritorio con voz, lenguaje corporal generado por un modelo de movimiento y ayuda para tus tareas. Pide permiso antes de actuar en tu equipo.</p>
-        <dl class="p-facts">
-          <div><dt>Corre en</dt><dd>Linux, macOS y Windows</dd></div>
-          <div><dt>Piensa con</dt><dd>Modelos locales o el servicio que elijas</dd></div>
-          <div><dt>Se mueve con</dt><dd>Un modelo de texto a movimiento propio</dd></div>
-        </dl>
-        <a class="btn btn-proj" href="https://hannah.vanthlabs.org/">Conocer a Hannah <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="p-stage hannah-stage">
-        <div class="h-sheet" aria-hidden="true"></div>
-        <div class="h-window">
-          <div class="h-title"><span>Hannah en conversación</span><span>Captura de la app</span></div>
-          <video id="hannahVideo" muted loop playsinline controls preload="none" poster="../assets/media/gestures-waist.webp" width="896" height="672" aria-label="Hannah gesticulando con ambas manos mientras habla; grabación real de la app, sin audio">
-            <source src="../assets/media/gestures-waist.webm" type="video/webm">
-            <source src="../assets/media/gestures-waist.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption>Movimiento real de Hannah, sin audio. El avatar lo eliges tú.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -149,14 +129,14 @@
       <div class="p-copy">
         <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>Complia · PLAFT · Perú</p>
         <h3 id="complia-t" class="p-logo complia-lock" aria-label="Complia"><svg viewBox="0 0 84 100" aria-hidden="true"><use href="#m-complia"/></svg><span>Complia</span></h3>
-        <p class="p-claim">Cada decisión tiene un fundamento.</p>
-        <p class="p-desc">Gestión PLAFT, riesgos y evidencia para inmobiliarias, agentes inmobiliarios y notarías del Perú. Conecta obligaciones, riesgos, controles y documentos con la evidencia y las personas que deciden.</p>
+        <p class="p-claim">Gestión PLAFT, riesgos y evidencia.</p>
+        <p class="p-desc">Para inmobiliarias, agentes inmobiliarios y notarías del Perú. Relaciona obligaciones, riesgos, controles y documentos con la evidencia y con las personas que deciden.</p>
         <dl class="p-facts">
           <div><dt>Para</dt><dd>Sujetos obligados no financieros del Perú</dd></div>
-          <div><dt>Corpus</dt><dd>PLAFT, con fuentes versionadas</dd></div>
-          <div><dt>La IA</dt><dd>Prepara borradores. No aprueba ni decide</dd></div>
+          <div><dt>Normas</dt><dd>Corpus PLAFT con fuentes versionadas</dd></div>
+          <div><dt>IA</dt><dd>Prepara borradores. No aprueba ni decide</dd></div>
         </dl>
-        <a class="btn btn-proj" href="https://complia.vanthlabs.org/">Pedir una demo <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-proj" href="https://complia.vanthlabs.org/">complia.vanthlabs.org <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="p-stage complia-stage">
         <div class="c-card" id="compliaCard" data-step="0">
@@ -173,90 +153,148 @@
           </div>
           <div class="c-states" aria-hidden="true"><span data-s="0">No verificado</span><span data-s="1">Evidencia pendiente</span><span data-s="2">Revisado y aprobado</span><span data-s="3">Con brecha</span></div>
         </div>
-        <figcaption>Ejemplo ficticio, como en la demo de Complia. El sistema organiza; la persona decide.</figcaption>
+        <figcaption>Ejemplo ficticio. En Complia, una aprobación requiere la firma de una persona.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HANNAH · her own palette: plum, lilac, ivory -->
+  <section class="project p-hannah p-flip" id="hannah" data-weather="hannah" aria-labelledby="hannah-t">
+    <div class="wrap p-grid">
+      <div class="p-copy">
+        <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>Hannah · código abierto · MIT</p>
+        <h3 id="hannah-t" class="p-logo hannah-wm" aria-label="Hannah">hannah<span>.</span></h3>
+        <p class="p-claim">Asistente de escritorio con voz y movimiento.</p>
+        <p class="p-desc">Conversa por voz, genera su lenguaje corporal con un modelo de texto a movimiento y realiza tareas en la computadora. Pide permiso antes de cada acción.</p>
+        <dl class="p-facts">
+          <div><dt>Sistemas</dt><dd>Linux, macOS y Windows</dd></div>
+          <div><dt>Modelos</dt><dd>Locales o en un servicio externo</dd></div>
+          <div><dt>Avatar</dt><dd>Cualquier archivo VRM</dd></div>
+        </dl>
+        <a class="btn btn-proj" href="https://hannah.vanthlabs.org/">hannah.vanthlabs.org <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="p-stage hannah-stage">
+        <div class="h-sheet" aria-hidden="true"></div>
+        <div class="h-window">
+          <div class="h-title"><span>Hannah en conversación</span><span>Captura de la app</span></div>
+          <video id="hannahVideo" muted loop playsinline controls preload="none" poster="../assets/media/gestures-waist.webp" width="896" height="672" aria-label="Hannah gesticulando con ambas manos mientras habla; grabación real de la app, sin audio">
+            <source src="../assets/media/gestures-waist.webm" type="video/webm">
+            <source src="../assets/media/gestures-waist.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>Grabación real de la aplicación, sin audio.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- KBIT SLOT · its own palette: paper, ink, orange; Barlow Condensed and IBM Plex Mono -->
+  <section class="project p-kbit" id="kbit" data-weather="kbit" aria-labelledby="kbit-t">
+    <div class="wrap p-grid">
+      <div class="p-copy">
+        <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>Kbit Slot · almacenes</p>
+        <h3 id="kbit-t" class="p-logo kbit-lock" aria-label="Kbit Slot"><span class="k-ic" aria-hidden="true">k<span>·</span></span><span class="k-wm">kbit<span>slot</span></span></h3>
+        <p class="p-claim">Ubicación de productos en almacén.</p>
+        <p class="p-desc">Calcula dónde colocar cada producto a partir del diseño del almacén, los pedidos, la ubicación actual y las reglas del turno. Tres motores proponen una distribución: uno clásico, uno exacto y uno cuántico. Todas las propuestas pasan por la misma validación y se convierten en un plan de tareas.</p>
+        <dl class="p-facts">
+          <div><dt>Problema</dt><dd>Asignación cuadrática (QAP)</dd></div>
+          <div><dt>Motores</dt><dd>Clásico, exacto (MILP) y cuántico (QAOA con Qiskit)</dd></div>
+          <div><dt>Resultado</dt><dd>Plan de tareas del turno</dd></div>
+        </dl>
+      </div>
+      <figure class="p-stage kbit-stage">
+        <div class="k-card">
+          <div class="k-head"><span class="k-brand"><span class="k-ic" aria-hidden="true">k<span>·</span></span><span class="k-wm">kbit<span>slot</span></span></span><span class="k-chip">Ejemplo</span></div>
+          <div class="k-body">
+            <div class="k-title"><b>Plan de turno</b><span>Motor cuántico · QAOA</span></div>
+            <div class="k-grid" id="kbitGrid" aria-hidden="true"><span class="kc f4" data-slot="A1" data-p="P-22"></span><span class="kc f0" data-slot="A2" data-p="P-06"></span><span class="kc f1" data-slot="A3" data-p="P-07"></span><span class="kc f0" data-slot="A4" data-p="P-30"></span><span class="kc f2" data-slot="A5" data-p="P-08"></span><span class="kc f5" data-slot="A6" data-p="P-29"></span><span class="kc f4" data-slot="A7" data-p="P-10"></span><span class="kc f1" data-slot="A8" data-p="P-01"></span><span class="kc f2" data-slot="B1" data-p="P-14"></span><span class="kc f3" data-slot="B2" data-p="P-09"></span><span class="kc f4" data-slot="B3" data-p="P-28"></span><span class="kc f5" data-slot="B4" data-p="P-23"></span><span class="kc empty" data-slot="B5"></span><span class="kc f3" data-slot="B6" data-p="P-27"></span><span class="kc f3" data-slot="B7" data-p="P-15"></span><span class="kc f0" data-slot="B8" data-p="P-24"></span><span class="kc f1" data-slot="C1" data-p="P-25"></span><span class="kc f2" data-slot="C2" data-p="P-20"></span><span class="kc f4" data-slot="C3" data-p="P-16"></span><span class="kc f5" data-slot="C4" data-p="P-17"></span><span class="kc f2" data-slot="C5" data-p="P-26"></span><span class="kc f1" data-slot="C6" data-p="P-19"></span><span class="kc f0" data-slot="C7" data-p="P-12"></span><span class="kc f4" data-slot="C8" data-p="P-04"></span><span class="kc f0" data-slot="D1" data-p="P-18"></span><span class="kc f3" data-slot="D2" data-p="P-03"></span><span class="kc f2" data-slot="D3" data-p="P-02"></span><span class="kc f3" data-slot="D4" data-p="P-21"></span><span class="kc f1" data-slot="D5" data-p="P-13"></span><span class="kc f5" data-slot="D6" data-p="P-05"></span><span class="kc f5" data-slot="D7" data-p="P-11"></span><span class="kc empty" data-slot="D8"></span></div>
+            <p class="k-task" id="kbitTask">Tarea 1 · mover P-07 de A3 a D8</p>
+            <dl class="k-metrics"><div><dt>Productos</dt><dd>30</dd></div><div><dt>Ubicaciones</dt><dd>32</dd></div><div><dt>Brecha al óptimo</dt><dd>≤ 12 %</dd></div></dl>
+          </div>
+        </div>
+        <figcaption>Ejemplo con 30 productos y 32 ubicaciones.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- COFINDER · its own palette: monochrome, the bird -->
-  <section class="project p-cofinder" id="cofinder" data-weather="cofinder" aria-labelledby="cofinder-t">
+  <section class="project p-cofinder p-flip" id="cofinder" data-weather="cofinder" aria-labelledby="cofinder-t">
     <div class="wrap p-grid">
       <div class="p-copy">
-        <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>CoFinder · comunidad PUCP</p>
+        <p class="p-kicker"><span class="dots"><i></i><i></i><i></i></span>CoFinder · cofundadores</p>
         <h3 id="cofinder-t" class="p-logo cofinder-lock" aria-label="CoFinder"><svg class="bird" viewBox="0 0 869 823" aria-hidden="true"><use href="#m-cofinder"/></svg><span>CoFinder</span></h3>
-        <p class="p-claim">Encuentra a tu cofundador.</p>
-        <p class="p-desc">Publica tu idea, encuentra equipo y únete a ideas de la comunidad PUCP. Deslizas por las ideas que buscan gente, haces match y conversas.</p>
+        <p class="p-claim">Plataforma para formar equipos.</p>
+        <p class="p-desc">Las personas publican ideas, buscan equipo y se unen a proyectos de otros. Incluye matches y chat.</p>
         <dl class="p-facts">
-          <div><dt>Para</dt><dd>Cuentas @pucp.edu.pe y @alumni.pucp.edu.pe</dd></div>
-          <div><dt>Puedes</dt><dd>Publicar ideas, unirte a equipos y conversar</dd></div>
-          <div><dt>Dónde</dt><dd>cofinder.vanthlabs.org</dd></div>
+          <div><dt>Funciones</dt><dd>Publicar ideas, unirse a equipos y conversar</dd></div>
+          <div><dt>Sitio</dt><dd>cofinder.vanthlabs.org</dd></div>
         </dl>
-        <a class="btn btn-proj" href="https://cofinder.vanthlabs.org/">Entrar a CoFinder <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-proj" href="https://cofinder.vanthlabs.org/">cofinder.vanthlabs.org <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="p-stage cofinder-stage">
         <div class="cf-phone">
           <p class="cf-top"><svg class="bird" viewBox="0 0 869 823" aria-hidden="true"><use href="#m-cofinder"/></svg>Ideas buscando equipo</p>
           <div class="cf-stack">
-            <article class="cf-card c3"><span class="cf-ex">Ejemplo</span><b>Marketplace de ropa de segunda en el campus</b><p>Busca: backend, marketing</p><span class="cf-tags"><i>Gestión</i><i>Ingeniería</i></span></article>
-            <article class="cf-card c2"><span class="cf-ex">Ejemplo</span><b>Tutorías entre facultades</b><p>Busca: frontend, ventas</p><span class="cf-tags"><i>Educación</i><i>Letras</i></span></article>
+            <article class="cf-card c3"><span class="cf-ex">Ejemplo</span><b>Marketplace de ropa de segunda mano</b><p>Busca: backend, marketing</p><span class="cf-tags"><i>Gestión</i><i>Ingeniería</i></span></article>
+            <article class="cf-card c2"><span class="cf-ex">Ejemplo</span><b>Tutorías entre estudiantes</b><p>Busca: frontend, ventas</p><span class="cf-tags"><i>Educación</i><i>Diseño</i></span></article>
             <article class="cf-card c1"><span class="cf-ex">Ejemplo</span><b>Huerto urbano con sensores</b><p>Busca: hardware, diseño</p><span class="cf-tags"><i>Ciencias</i><i>Diseño</i></span></article>
           </div>
           <div class="cf-acts" aria-hidden="true"><span class="no">✕</span><span class="yes">♥</span></div>
         </div>
-        <figcaption>Ideas de ejemplo. En CoFinder solo entran cuentas PUCP.</figcaption>
+        <figcaption>Ideas de ejemplo.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- LAB · weather: orchid -->
+  <!-- LAB · weather: orchid. A 3D figure learns to move with a phrase. -->
   <section class="lab" id="laboratorio" data-weather="lab" aria-labelledby="lab-t">
     <div class="wrap lab-grid">
-      <div>
+      <div class="lab-copy">
         <p class="eyebrow"><i></i>Laboratorio</p>
-        <h2 id="lab-t" class="h2">Las palabras <em class="thin">también tienen gestos.</em></h2>
-        <p class="lab-p">No queríamos una voz acompañada de una animación en bucle. Entrenamos un modelo de texto a movimiento: a partir de lo que Hannah va a decir, genera su lenguaje corporal. El código y los pesos son públicos.</p>
+        <h2 id="lab-t" class="h2">Modelo de texto a movimiento</h2>
+        <p class="lab-p">El modelo recibe el texto que Hannah va a decir y genera el movimiento de su cuerpo. Elige una frase y mueve la barra de entrenamiento: con poco entrenamiento, el movimiento es ruidoso y no coincide con las palabras.</p>
+        <div class="phrases" role="group" aria-label="Frase">
+          <button type="button" data-phrase="0" aria-pressed="true">Hola, ¿cómo estás?</button>
+          <button type="button" data-phrase="1" aria-pressed="false">Aquí está GitHub</button>
+          <button type="button" data-phrase="2" aria-pressed="false">Ordené tus archivos</button>
+        </div>
+        <p class="said" id="said" aria-hidden="true"><span>Hola,</span> <span>¿cómo</span> <span>estás?</span></p>
+        <div class="epoch">
+          <div class="epoch-row"><label for="epoch">Entrenamiento</label><output id="epochOut" for="epoch">100 %</output></div>
+          <input id="epoch" type="range" min="0" max="100" value="100" step="1">
+          <svg class="loss" id="loss" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="loss-area"/><path class="loss-line"/><path class="loss-mark"/></svg>
+          <div class="epoch-row"><span>Pérdida</span><span>Épocas →</span></div>
+        </div>
+        <p class="lab-note">Ilustración. La figura y la curva no son datos reales del modelo.</p>
       </div>
-      <div class="flow" aria-label="Cómo se genera el movimiento">
-        <div class="f-step"><span class="f-k">Entrada</span><b>Lo que va a decir</b><span class="f-ex">“Aquí está GitHub, ya puedes explorar.”</span></div>
-        <div class="f-arrow" aria-hidden="true"><i></i></div>
-        <div class="f-step f-model"><span class="f-k">Modelo</span><b>Texto a movimiento</b><span class="f-ex">Entrenado en el laboratorio</span></div>
-        <div class="f-arrow" aria-hidden="true"><i></i></div>
-        <div class="f-step"><span class="f-k">Salida</span><b>Lenguaje corporal</b><span class="f-ex">En cualquier avatar VRM</span></div>
-      </div>
+      <figure class="lab-stage" id="labStage">
+        <canvas id="labCanvas" tabindex="0" aria-label="Figura en 3D que gesticula según la frase elegida. Arrastra o usa las flechas para girarla."></canvas>
+        <p class="lab-fallback" id="labFallback" hidden>La figura 3D necesita WebGL. El modelo convierte texto en movimiento: entrada, la frase; salida, el lenguaje corporal del avatar.</p>
+        <figcaption class="lab-hint">Arrastra para girar</figcaption>
+      </figure>
     </div>
     <div class="wrap repos">
-      <a class="repo" href="https://github.com/Vanth-Labs/hannah"><span>GitHub</span><b>Vanth-Labs/hannah</b><small>La asistente, instaladores y guía</small></a>
-      <a class="repo" href="https://github.com/Vanth-Labs/motion-model"><span>GitHub</span><b>Vanth-Labs/motion-model</b><small>El modelo de texto a movimiento</small></a>
-      <a class="repo" href="https://huggingface.co/Vanth-Labs/hannah-motion"><span>Hugging Face</span><b>Vanth-Labs/hannah-motion</b><small>Los pesos del modelo</small></a>
-      <a class="repo" href="https://github.com/Vanth-Labs/agent"><span>GitHub</span><b>Vanth-Labs/agent</b><small>Las manos: el agente bajo su voz</small></a>
+      <a class="repo" href="https://github.com/Vanth-Labs/hannah"><span>GitHub</span><b>Vanth-Labs/hannah</b><small>Aplicación e instaladores</small></a>
+      <a class="repo" href="https://github.com/Vanth-Labs/motion-model"><span>GitHub</span><b>Vanth-Labs/motion-model</b><small>Modelo de texto a movimiento</small></a>
+      <a class="repo" href="https://huggingface.co/Vanth-Labs/hannah-motion"><span>Hugging Face</span><b>Vanth-Labs/hannah-motion</b><small>Pesos del modelo</small></a>
+      <a class="repo" href="https://github.com/Vanth-Labs/agent"><span>GitHub</span><b>Vanth-Labs/agent</b><small>Agente que ejecuta acciones</small></a>
     </div>
   </section>
 
-  <!-- ABOUT · weather: vanth -->
-  <section class="about" id="nosotros" data-weather="vanth" aria-labelledby="ab-t">
-    <div class="wrap ab-grid">
-      <div>
-        <p class="eyebrow"><i></i>Nosotros</p>
-        <h2 id="ab-t" class="h2">Dos personas <em class="thin">y una figura alada.</em></h2>
-        <p class="ab-p">En la pintura etrusca, Vanth es la figura alada que guía el camino. Elegimos el nombre porque eso queremos que hagan nuestros productos: acompañar a alguien en algo difícil. Vanth Labs nació en 2026 en Lima.</p>
-      </div>
-      <div class="people">
-        <article class="person"><span class="orb o1" aria-hidden="true">P</span><div><b>Pedro</b><span>Cofundador</span><p>Construye Hannah de punta a punta: el canal en tiempo real, el modelo de texto a movimiento y la aplicación de escritorio.</p></div></article>
-        <article class="person"><span class="orb o2" aria-hidden="true">M</span><div><b>Marlow</b><span>Cofundador</span><p>Hace que Hannah funcione en cada máquina: macOS, Windows, los instaladores y todo aquello con lo que la gente tropieza.</p></div></article>
-      </div>
-    </div>
+  <!-- ABOUT · deliberately small -->
+  <section class="about" id="nosotros" data-weather="vanth" aria-label="Nosotros">
+    <div class="wrap"><p>Vanth Labs se fundó en 2026 en Lima, Perú. Fundadores: Pedro y Marlow. El nombre viene de Vanth, una figura alada de la pintura etrusca.</p></div>
   </section>
 
   <!-- CONTACT · weather: bloom -->
   <section class="contact" id="contacto" data-weather="bloom" aria-labelledby="ct-t">
     <div class="wrap">
       <div class="ct-card">
-        <h2 id="ct-t">Escríbenos. <em class="thin">Respondemos.</em></h2>
+        <h2 id="ct-t">Contacto</h2>
         <ul class="mails">
           <li><span>General, prensa y alianzas</span><a href="mailto:hello@vanthlabs.org">hello@vanthlabs.org</a><button type="button" class="copy" data-copy="hello@vanthlabs.org">Copiar</button></li>
-          <li><span>Demos de Complia y Hannah para tu marca</span><a href="mailto:sales@vanthlabs.org">sales@vanthlabs.org</a><button type="button" class="copy" data-copy="sales@vanthlabs.org">Copiar</button></li>
+          <li><span>Ventas y demos</span><a href="mailto:sales@vanthlabs.org">sales@vanthlabs.org</a><button type="button" class="copy" data-copy="sales@vanthlabs.org">Copiar</button></li>
           <li><span>Soporte</span><a href="mailto:support@vanthlabs.org">support@vanthlabs.org</a><button type="button" class="copy" data-copy="support@vanthlabs.org">Copiar</button></li>
-          <li><span>Vulnerabilidades, y gracias</span><a href="mailto:security@vanthlabs.org">security@vanthlabs.org</a><button type="button" class="copy" data-copy="security@vanthlabs.org">Copiar</button></li>
+          <li><span>Seguridad</span><a href="mailto:security@vanthlabs.org">security@vanthlabs.org</a><button type="button" class="copy" data-copy="security@vanthlabs.org">Copiar</button></li>
         </ul>
       </div>
     </div>
@@ -265,12 +303,11 @@
 
 <footer class="foot" data-weather="vanth">
   <div class="wrap foot-grid">
-    <div><a class="lock" href="#top"><svg class="mk heat" viewBox="0 0 120 104" aria-hidden="true"><defs><radialGradient id="fA" cx=".2" cy=".1" r="1.1"><stop offset="0" stop-color="#FFC2D1"/><stop offset=".45" stop-color="#B266FF"/><stop offset="1" stop-color="#FF6A4D"/></radialGradient><radialGradient id="fB" cx=".9" cy=".2" r="1.1"><stop offset="0" stop-color="#FFB466"/><stop offset=".6" stop-color="#FF6A4D"/><stop offset="1" stop-color="#B23A48"/></radialGradient></defs><path d="M58 98Q56.8 41.5 10 10Q11.2 66.5 58 98Z" fill="url(#fA)"/><path d="M62 98Q102.8 71.9 110 24Q69.2 50.1 62 98Z" fill="url(#fB)"/></svg><span class="wm"><b>vanth</b><span>labs</span></span></a><p>Software cálido, hecho en Lima.</p></div>
-    <nav aria-label="Proyectos"><span class="fh">Proyectos</span><a href="https://hannah.vanthlabs.org/"><i style="--c:#765569"></i>Hannah</a><a href="https://complia.vanthlabs.org/"><i style="--c:#286C67"></i>Complia</a><a href="https://cofinder.vanthlabs.org/"><i style="--c:#E8E8E8"></i>CoFinder</a></nav>
+    <div><a class="lock" href="#top"><svg class="mk heat" viewBox="0 0 120 104" aria-hidden="true"><defs><radialGradient id="fA" cx=".2" cy=".1" r="1.1"><stop offset="0" stop-color="#FFC2D1"/><stop offset=".45" stop-color="#B266FF"/><stop offset="1" stop-color="#FF6A4D"/></radialGradient><radialGradient id="fB" cx=".9" cy=".2" r="1.1"><stop offset="0" stop-color="#FFB466"/><stop offset=".6" stop-color="#FF6A4D"/><stop offset="1" stop-color="#B23A48"/></radialGradient></defs><path d="M58 98Q56.8 41.5 10 10Q11.2 66.5 58 98Z" fill="url(#fA)"/><path d="M62 98Q102.8 71.9 110 24Q69.2 50.1 62 98Z" fill="url(#fB)"/></svg><span class="wm"><b>vanth</b><span>labs</span></span></a><p>Laboratorio de software.</p></div>
+    <nav aria-label="Proyectos"><span class="fh">Proyectos</span><a href="https://complia.vanthlabs.org/"><i style="--c:#286C67"></i>Complia</a><a href="https://hannah.vanthlabs.org/"><i style="--c:#765569"></i>Hannah</a><a href="#kbit"><i style="--c:#DC4F1A"></i>Kbit Slot</a><a href="https://cofinder.vanthlabs.org/"><i style="--c:#E8E8E8"></i>CoFinder</a></nav>
     <nav aria-label="Código"><span class="fh">Código</span><a href="https://github.com/Vanth-Labs">GitHub</a><a href="https://huggingface.co/Vanth-Labs/hannah-motion">Hugging Face</a></nav>
     <p class="fine">© 2026 Vanth Labs · Lima, Perú</p>
   </div>
 </footer>
-
 </body>
 </html>

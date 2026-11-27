@@ -1,9 +1,9 @@
-/* vanthlabs.org — option 3. One hand-written script, no dependencies.
+/* vanthlabs.org — option 3. One hand-written script, no dependencies (the lab's 3D figure lives in lab.js).
    1. The sky: a WebGL weather engine (domain-warped noise, four colour stops) fixed behind the page.
       Each section declares data-weather; the sky eases into that palette while the section is in view.
       Without WebGL the CSS sky in styles.css does the same with registered custom properties.
    2. Small behaviours: header state, Hannah's recording (plays only while visible), Complia's review
-      sequence (evidence pending -> human signature -> reviewed and approved), copy buttons. */
+      sequence, Kbit Slot's relocation tasks, copy buttons, and loading lab.js when the lab gets close. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -11,13 +11,14 @@
   function reduced() { return mq.matches; }
 
   /* Each product keeps its own colours. Stops: ground, body, light, highlight.
-     side: which half of the screen the light leans to (1 right, 0 left), away from the text.
+     side: which half of the screen the light leans to (1 right, 0 left), away from the text column.
      dim: how much the field is pulled back toward its ground so text keeps its contrast. */
   var W = {
     vanth:    { name: 'Vanth Labs',  s: ['#120D10', '#2A1220', '#7A2A3A', '#FF6A4D'], side: 1, dim: 0.05 },
-    hannah:   { name: 'Hannah',      s: ['#140D13', '#3B2433', '#765569', '#EAE3ED'], side: 1, dim: 0.16 },
-    complia:  { name: 'Complia',     s: ['#0E1417', '#202B33', '#286C67', '#D9B779'], side: 0, dim: 0.16 },
-    cofinder: { name: 'CoFinder',    s: ['#0C0C0C', '#202020', '#575757', '#D9D9D9'], side: 1, dim: 0.3 },
+    complia:  { name: 'Complia',     s: ['#0E1417', '#202B33', '#286C67', '#D9B779'], side: 1, dim: 0.16 },
+    hannah:   { name: 'Hannah',      s: ['#140D13', '#3B2433', '#765569', '#EAE3ED'], side: 0, dim: 0.16 },
+    kbit:     { name: 'Kbit Slot',   s: ['#12100D', '#2A241E', '#B8471A', '#F2EEE4'], side: 1, dim: 0.2 },
+    cofinder: { name: 'CoFinder',    s: ['#0C0C0C', '#202020', '#575757', '#D9D9D9'], side: 0, dim: 0.3 },
     lab:      { name: 'Laboratorio', s: ['#140A1E', '#4A1A6E', '#B266FF', '#FFC2D1'], side: 1, dim: 0.14 },
     bloom:    { name: 'Contacto',    s: ['#1A0B0E', '#B23A48', '#FF6A4D', '#FFB466'], side: 1, dim: 0.2 }
   };
@@ -27,6 +28,7 @@
   var cur = { s: W.vanth.s.map(rgb), side: 1, dim: W.vanth.dim };
   var tgt = { s: W.vanth.s.map(rgb), side: 1, dim: W.vanth.dim };
   var hudName = document.getElementById('hudName');
+  var sky = null;
 
   function setWeather(key) {
     if (!W[key] || key === current) return;
@@ -41,6 +43,7 @@
 
   /* which room is the reader in: the section under 45% of the viewport height */
   var rooms = [].slice.call(document.querySelectorAll('[data-weather]'));
+  var bar = document.querySelector('.bar');
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
@@ -51,15 +54,14 @@
         var r = rooms[i].getBoundingClientRect();
         if (r.top <= y && r.bottom > y) { setWeather(rooms[i].getAttribute('data-weather')); break; }
       }
-      bar.classList.toggle('scrolled', scrollY > 12);
+      if (bar) bar.classList.toggle('scrolled', scrollY > 12);
     });
   }
-  var bar = document.querySelector('.bar');
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
 
   /* ---------- the sky ---------- */
-  var sky = (function () {
+  sky = (function () {
     var cv = document.getElementById('sky');
     if (!cv) return null;
     var gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
@@ -107,14 +109,13 @@
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
     }
     function ease() {
-      var moving = false, k = 0.045;
+      var k = 0.045;
       for (var i = 0; i < 4; i++) for (var c = 0; c < 3; c++) {
         var d = tgt.s[i][c] - cur.s[i][c];
-        if (Math.abs(d) > 0.002) { cur.s[i][c] += d * k; moving = true; } else cur.s[i][c] = tgt.s[i][c];
+        if (Math.abs(d) > 0.002) cur.s[i][c] += d * k; else cur.s[i][c] = tgt.s[i][c];
       }
       var ds = tgt.side - cur.side, dd = tgt.dim - cur.dim;
-      if (Math.abs(ds) > 0.002 || Math.abs(dd) > 0.002) { cur.side += ds * k; cur.dim += dd * k; moving = true; } else { cur.side = tgt.side; cur.dim = tgt.dim; }
-      return moving;
+      if (Math.abs(ds) > 0.002 || Math.abs(dd) > 0.002) { cur.side += ds * k; cur.dim += dd * k; } else { cur.side = tgt.side; cur.dim = tgt.dim; }
     }
     function draw(t) {
       size();
@@ -130,7 +131,7 @@
       /* 30 fps is plenty for a field this slow, and it halves the cost on small machines */
       if (!api.still && now - last < 32) { requestAnimationFrame(loop); return; }
       last = now;
-      var moving = ease();
+      ease();
       if (api.still) {
         /* reduced motion: no drift; the palette still changes, at once */
         cur.s = tgt.s.map(function (c) { return c.slice(); }); cur.side = tgt.side; cur.dim = tgt.dim;
@@ -138,7 +139,6 @@
       }
       draw((now - t0) / 1000);
       requestAnimationFrame(loop);
-      return moving;
     }
     api.kick = function () { if (!api.running) { api.running = true; requestAnimationFrame(loop); } };
     document.addEventListener('visibilitychange', function () { if (!document.hidden) api.kick(); });
@@ -151,34 +151,80 @@
 
   onScroll();
 
-  /* ---------- Hannah's recording: plays only while on screen ---------- */
-  var vid = document.getElementById('hannahVideo');
-  if (vid && 'IntersectionObserver' in window) {
-    if (!reduced()) vid.removeAttribute('controls');
+  /* run fn while el is on screen (and motion is allowed); stop fn when it leaves */
+  function whileVisible(el, threshold, onIn, onOut) {
+    if (!el || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (reduced()) return;
-        if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.setAttribute('controls', ''); }); }
-        else vid.pause();
-      });
-    }, { threshold: 0.35 }).observe(vid);
+      es.forEach(function (e) { if (e.isIntersecting && !reduced()) onIn(); else onOut(); });
+    }, { threshold: threshold }).observe(el);
   }
 
-  /* ---------- Complia: the system organises, the person decides ---------- */
+  /* ---------- Hannah's recording: plays only while on screen ---------- */
+  var vid = document.getElementById('hannahVideo');
+  if (vid && 'IntersectionObserver' in window && !reduced()) vid.removeAttribute('controls');
+  whileVisible(vid, 0.35,
+    function () { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.setAttribute('controls', ''); }); },
+    function () { vid.pause(); });
+
+  /* ---------- Complia: evidence pending -> a person signs -> reviewed and approved ---------- */
   var card = document.getElementById('compliaCard');
-  if (card && 'IntersectionObserver' in window && !reduced()) {
+  if (card) {
     var stateT = card.querySelector('.c-state-t'), doc = card.querySelector('.c-doc');
     var steps = [
       { d: 2600, state: 'Evidencia pendiente', doc: 'pendiente de revisión' },
       { d: 1800, state: 'Evidencia pendiente', doc: 'en revisión por la persona responsable' },
       { d: 3200, state: 'Revisado y aprobado', doc: 'revisado y firmado' }
     ];
-    var step = 0, timer = null;
-    function show(i) { step = i; card.setAttribute('data-step', String(i)); stateT.textContent = steps[i].state; doc.textContent = steps[i].doc; }
-    function next() { timer = setTimeout(function () { show((step + 1) % steps.length); next(); }, steps[step].d); }
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { clearTimeout(timer); if (e.isIntersecting) next(); else show(0); });
-    }, { threshold: 0.4 }).observe(card);
+    var step = 0, cTimer = null;
+    var show = function (i) { step = i; card.setAttribute('data-step', String(i)); stateT.textContent = steps[i].state; doc.textContent = steps[i].doc; };
+    var next = function () { cTimer = setTimeout(function () { show((step + 1) % steps.length); next(); }, steps[step].d); };
+    whileVisible(card, 0.4, function () { clearTimeout(cTimer); next(); }, function () { clearTimeout(cTimer); show(0); });
+  }
+
+  /* ---------- Kbit Slot: one relocation task at a time, into an empty slot ---------- */
+  var grid = document.getElementById('kbitGrid'), task = document.getElementById('kbitTask');
+  if (grid && task) {
+    var cells = [].slice.call(grid.querySelectorAll('.kc')), n = 1, kTimer = null;
+    var famOf = function (c) { var m = c.className.match(/\bf(\d)\b/); return m ? m[1] : null; };
+    var move = function () {
+      var empties = cells.filter(function (c) { return c.classList.contains('empty'); });
+      var full = cells.filter(function (c) { return !c.classList.contains('empty'); });
+      var dst = empties[Math.floor(Math.random() * empties.length)], src = full[Math.floor(Math.random() * full.length)];
+      var p = src.getAttribute('data-p');
+      task.textContent = 'Tarea ' + n + ' · mover ' + p + ' de ' + src.getAttribute('data-slot') + ' a ' + dst.getAttribute('data-slot');
+      src.classList.add('src'); dst.classList.add('dst');
+      kTimer = setTimeout(function () {
+        var f = famOf(src);
+        dst.classList.remove('empty', 'dst'); dst.classList.add('f' + f); dst.setAttribute('data-p', p);
+        src.classList.remove('f' + f, 'src'); src.classList.add('empty'); src.removeAttribute('data-p');
+        n = n % 14 + 1;
+        kTimer = setTimeout(move, 1300);
+      }, 900);
+    };
+    whileVisible(grid, 0.4, function () { clearTimeout(kTimer); move(); }, function () { clearTimeout(kTimer); });
+  }
+
+  /* ---------- the lab: load lab.js (and three.js) only when the section gets close ---------- */
+  var lab = document.getElementById('laboratorio'), stage = document.getElementById('labStage');
+  if (lab && stage) {
+    var fail = function () { var f = document.getElementById('labFallback'); if (f) f.hidden = false; };
+    var load = function () {
+      import('./lab.js').then(function (m) {
+        var ok = m.start({
+          canvas: document.getElementById('labCanvas'),
+          chips: [].slice.call(document.querySelectorAll('[data-phrase]')),
+          said: document.getElementById('said'),
+          slider: document.getElementById('epoch'),
+          out: document.getElementById('epochOut'),
+          loss: document.getElementById('loss')
+        });
+        if (!ok) fail();
+      }).catch(fail);
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '700px 0px' });
+      io.observe(lab);
+    } else load();
   }
 
   /* ---------- copy buttons (the mailto links stay, for people with a mail app) ---------- */

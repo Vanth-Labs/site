@@ -8,7 +8,7 @@ From this directory run `python3 -m http.server 8080`, then open http://localhos
 
 ## vanthlabs/ — company site, option 3 (Grainy Gradients)
 
-Branch `rebrand/grainy-gradients` only. A proposal for vanthlabs.org, the company page for every product. Hannah's own landing (the root of this repo) is untouched. Open http://localhost:8080/vanthlabs/ with the preview server above.
+The company page for vanthlabs.org, covering every product, served from `/vanthlabs/` until it moves to its own domain. Hannah's own landing (the root of this repo) is untouched. Locally: http://localhost:8080/vanthlabs/ with the preview server above.
 
 - **Products and harmony.** Complia (ink, teal, brass, warm paper, Inter), Hannah (plum, lilac, ivory, Inter), Kbit Slot (paper, ink, orange, Barlow Condensed and IBM Plex Mono) and CoFinder (monochrome, Geist, the bird) keep their own palette, type and logo inside their showcases. Vanth Labs adds the light: one weather engine fixed behind the page eases into each product's palette while its section is in view (`data-weather`, palettes in `main.js`). The light leans away from the text column and dims on narrow screens.
 - **Hero.** A deck of cards with Complia as the face; Hannah, Kbit Slot, CoFinder and unnamed cards sit behind it and riffle now and then to show there are more projects. Hovering spreads the deck.

@@ -251,11 +251,16 @@
       <div class="lab-copy">
         <p class="eyebrow"><i></i>Laboratorio</p>
         <h2 id="lab-t" class="h2">Modelo de texto a movimiento</h2>
-        <p class="lab-p">El modelo recibe el texto que Hannah va a decir y genera el movimiento de su cuerpo. Elige una frase y mueve la barra de entrenamiento: con poco entrenamiento, el movimiento es ruidoso y no coincide con las palabras.</p>
+        <p class="lab-p">El modelo recibe el texto que Hannah va a decir y genera poses en el formato SMPL-X: 55 articulaciones, incluidas las manos. Elige una frase y mueve la barra de entrenamiento: con poco entrenamiento, el movimiento es ruidoso y no coincide con las palabras.</p>
         <div class="phrases" role="group" aria-label="Frase">
           <button type="button" data-phrase="0" aria-pressed="true">Hola, ¿cómo estás?</button>
           <button type="button" data-phrase="1" aria-pressed="false">Aquí está GitHub</button>
           <button type="button" data-phrase="2" aria-pressed="false">Ordené tus archivos</button>
+        </div>
+        <div class="views" role="group" aria-label="Vista">
+          <button type="button" data-mode="points" aria-pressed="false">Puntos</button>
+          <button type="button" data-mode="skeleton" aria-pressed="false">Esqueleto</button>
+          <button type="button" data-mode="body" aria-pressed="true">Cuerpo</button>
         </div>
         <p class="said" id="said" aria-hidden="true"><span>Hola,</span> <span>¿cómo</span> <span>estás?</span></p>
         <div class="epoch">
@@ -264,10 +269,10 @@
           <svg class="loss" id="loss" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="loss-area"/><path class="loss-line"/><path class="loss-mark"/></svg>
           <div class="epoch-row"><span>Pérdida</span><span>Épocas →</span></div>
         </div>
-        <p class="lab-note">Ilustración. La figura y la curva no son datos reales del modelo.</p>
+        <p class="lab-note">Ilustración. Esqueleto SMPL-X con gestos hechos a mano; la superficie del cuerpo es una aproximación y la curva no son datos reales.</p>
       </div>
       <figure class="lab-stage" id="labStage">
-        <canvas id="labCanvas" tabindex="0" aria-label="Figura en 3D que gesticula según la frase elegida. Arrastra o usa las flechas para girarla."></canvas>
+        <canvas id="labCanvas" tabindex="0" aria-label="Figura en 3D sobre el esqueleto SMPL-X que gesticula según la frase elegida. Arrastra o usa las flechas para girarla."></canvas>
         <p class="lab-fallback" id="labFallback" hidden>La figura 3D necesita WebGL. El modelo convierte texto en movimiento: entrada, la frase; salida, el lenguaje corporal del avatar.</p>
         <figcaption class="lab-hint">Arrastra para girar</figcaption>
       </figure>

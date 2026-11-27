@@ -213,6 +213,7 @@
         var ok = m.start({
           canvas: document.getElementById('labCanvas'),
           chips: [].slice.call(document.querySelectorAll('[data-phrase]')),
+          modes: [].slice.call(document.querySelectorAll('[data-mode]')),
           said: document.getElementById('said'),
           slider: document.getElementById('epoch'),
           out: document.getElementById('epochOut'),

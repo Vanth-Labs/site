@@ -325,6 +325,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .phrases button{min-height:40px;padding:0 15px;border-radius:99px;border:0;background:rgba(244,236,228,.08);box-shadow:inset 0 0 0 1px rgba(244,236,228,.24);color:var(--fg);font:500 14px var(--body);cursor:pointer;transition:background .25s,color .25s}
 .phrases button:hover{background:rgba(244,236,228,.16)}
 .phrases button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.views{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:99px;background:rgba(18,13,16,.5);box-shadow:inset 0 0 0 1px var(--line)}
+.views button{min-height:36px;padding:0 14px;border-radius:99px;border:0;background:none;color:var(--muted);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.views button[aria-pressed=true]{background:rgba(244,236,228,.14);color:var(--fg)}
 .said{margin-top:18px;font:700 clamp(22px,2.2vw,30px)/1.2 var(--display);letter-spacing:-.03em;min-height:2.4em}
 .said span{opacity:.3;transition:opacity .25s}
 .said span.on{opacity:1}
